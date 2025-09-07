@@ -39,7 +39,10 @@ export default function BookingForm() {
     setSuccess(null);
 
     try {
-      await axios.post("/api/bookings", formData);
+       await axios.post(
+    `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/bookings`,
+    formData
+  );
       setSuccess("✅ Booking confirmed! A confirmation email has been sent.");
       setFormData({
         firstName: "",

@@ -16,7 +16,10 @@ export default function PropertyDetailPage() {
       if (!id) return; // wait until router provides the id
 
       try {
-        const response = await axios.get<PropertyProps>(`/api/properties/${id}`);
+        const response = await axios.get<PropertyProps>(
+  `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/properties/${id}`
+);
+;
         setProperty(response.data);
       } catch (err) {
         console.error("Error fetching property details:", err);
